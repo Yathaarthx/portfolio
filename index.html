@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yathaarth Sharma</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #000; 
+            color: white; 
+            margin: 0; 
+            overflow-x: hidden;
+            perspective: 1000px;
+        }
+
+        .stars-container {
+            position: fixed;
+            inset: 0;
+            z-index: -10;
+            background: radial-gradient(circle at 50% 50%, #0a0a0a 0%, #000 100%);
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: twinkle var(--duration) infinite ease-in-out;
+            will-change: opacity, transform;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .pro-name {
+            font-weight: 900;
+            letter-spacing: -0.06em;
+            line-height: 0.85;
+            background: linear-gradient(to bottom, #ffffff 30%, #d1d5db 70%, #71717a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+
+        .floating-orb {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--color);
+            box-shadow: 0 0 10px var(--color), 0 0 20px var(--color);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.5;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0%   { transform: translate(0, 100vh) rotate(0deg); }
+            50%  { transform: translate(30px, 45vh) rotate(180deg); }
+            100% { transform: translate(-20px, -10vh) rotate(360deg); }
+        }
+
+        .glass-card {
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s, border-color 0.5s;
+            box-shadow: 
+                inset 0 0 0 1px rgba(var(--accent-rgb), 0.08),
+                0 4px 20px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(var(--accent-rgb), 0.06);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px) scale(1.015);
+            border-color: rgba(var(--accent-rgb), 0.4);
+            box-shadow: 
+                inset 0 0 0 1px rgba(var(--accent-rgb), 0.18),
+                0 12px 40px rgba(0, 0, 0, 0.6),
+                0 0 20px 4px rgba(var(--accent-rgb), 0.12);
+        }
+
+        .icon-img {
+            width: 64px;
+            height: 64px;
+            transition: transform 0.4s ease;
+            filter: brightness(1.15) contrast(1.1); /* subtle pop on dark bg */
+        }
+
+        .glass-card:hover .icon-img {
+            transform: scale(1.12);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: revealIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes revealIn {
+            to { opacity: 1; transform: translateY(0); }
+            
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars-container" id="starfield"></div>
+    <div id="orb-container"></div>
+
+    <nav class="flex items-center justify-between px-10 py-8 max-w-7xl mx-auto sticky top-0 z-50">
+        <div class="text-2xl font-black tracking-tighter">YS</div>
+        <div class="flex items-center gap-8">
+            <div class="hidden md:flex gap-8 text-[10px] uppercase tracking-[0.4em] font-bold text-gray-400">
+                <a href="#" class="hover:text-white transition-all">About Me</a>
+                <a href="#" class="hover:text-white transition-all">Work</a>
+            </div>
+            <button class="bg-white text-black px-6 py-2 rounded-full text-[11px] font-black uppercase tracking-widest hover:scale-105 transition-transform">
+                Resume
+            </button>
+        </div>
+    </nav>
+
+    <header class="max-w-6xl mx-auto pt-24 pb-32 px-8 text-center">
+        <h1 class="pro-name text-[12vw] md:text-[160px] reveal">
+            Yathaarth<br>Sharma
+        </h1>
+        <p class="text-gray-400 text-lg md:text-xl max-w-xl mx-auto mt-10 leading-relaxed reveal" style="animation-delay: 0.3s">
+            <p class="text-gray-400 text-lg md:text-xl max-w-xl mx-auto mt-10 leading-relaxed reveal" style="animation-delay: 0.3s">
+                Frontend engineer from Bengaluru with experience in
+                <span class="text-white font-medium">React</span>, 
+                <span class="text-white font-medium">Next.js</span>, 
+                <span class="text-white font-medium">Tailwind CSS</span> & more.
+            </p>
+            
+        </p>
+    </header>
+
+    <section class="max-w-7xl mx-auto px-8 py-20">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <!-- HTML Card -->
+            <div class="glass-card reveal p-12 rounded-[32px] relative group flex flex-col items-center text-center" style="--accent: #e34c26; --accent-rgb: 227, 76, 38; animation-delay: 0.5s">
+                <img src="https://img.icons8.com/?size=256&id=20909&format=png" 
+                     alt="HTML5 minimalist white icon" class="icon-img mb-8">
+                <h3 class="text-2xl font-bold mb-4">HTML</h3>
+                <p class="text-gray-500 leading-relaxed">Mastered HTML5 — semantic markup, a11y, forms, multimedia, Canvas/SVG, meta best practices. Solid, accessible.</p>
+            </div>
+
+            <!-- CSS Card -->
+            <div class="glass-card reveal p-12 rounded-[32px] relative group flex flex-col items-center text-center" style="--accent: #1572b6; --accent-rgb: 21, 114, 182; animation-delay: 0.6s">
+                <img src="https://img.icons8.com/?size=256&id=21278&format=png" 
+                     alt="CSS3 minimalist white icon" class="icon-img mb-8" 
+                     onerror="this.src='https://img.icons8.com/ios-filled/256/css3.png';">
+                <h3 class="text-2xl font-bold mb-4">CSS</h3>
+                <p class="text-gray-500 leading-relaxed">Modern CSS mastery — Grid/Flexbox, variables, animations, responsive, container queries, logical props. Pixel-perfect, performant styles.</p>
+            </div>
+
+            <!-- JavaScript Card -->
+            <div class="glass-card reveal p-12 rounded-[32px] relative group flex flex-col items-center text-center" style="--accent: #f0db4f; --accent-rgb: 240, 219, 79; animation-delay: 0.7s">
+                <img src="https://img.icons8.com/?size=256&id=108784&format=png" 
+                     alt="JavaScript minimalist white icon" class="icon-img mb-8">
+                <h3 class="text-2xl font-bold mb-4">JavaScript</h3>
+                <p class="text-gray-500 leading-relaxed">Modern JS  — async, modules, DOM/events, closures, FP. Tailwind + Next.js (App Router, Server Components, streaming, Image opt).</p>
+            </div>
+
+        </div>
+    </section>
+    <footer class="text-center py-16 text-gray-500 text-sm">
+        <p class="mb-4">Made by Yathaarth Sharma.</p>
+    </footer>
+
+    <script>
+        // Generate Stars
+        const starfield = document.getElementById('starfield');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 2 + 'px';
+            star.style.width = size;
+            star.style.height = size;
+            star.style.top = Math.random() * 100 + '%';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+            starfield.appendChild(star);
+        }
+
+        // Generate Floating Orbs
+        const orbContainer = document.getElementById('orb-container');
+        const colors = ['#3b82f6', '#a855f7', '#f97316'];
+        for (let i = 0; i < 15; i++) {
+            const orb = document.createElement('div');
+            orb.className = 'floating-orb';
+            orb.style.left = Math.random() * 100 + 'vw';
+            orb.style.animationDelay = (Math.random() * 20) + 's';
+            orb.style.setProperty('--color', colors[Math.floor(Math.random() * colors.length)]);
+            orbContainer.appendChild(orb);
+        }
+    </script>
+</body>
+</html>
